@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { applyLanguage } from "../utils/language";
 
 const languages = [
   { id: "id", label: "ID // INDONESIA", flag: "id" },
@@ -56,6 +57,15 @@ function CountryFlag({ country }) {
         <path stroke="#111" strokeWidth="1.25" d="M3 2h5M3 4h5M16 10h5M16 12h5M3 10h2m1 0h2M3 12h2m1 0h2M16 2h2m1 0h2M16 4h2m1 0h2" />
       </>
     ),
+    kp: (
+      <>
+        <path fill="#024fa2" d="M0 0h24v2H0zM0 12h24v2H0z" />
+        <path fill="#fff" d="M0 2h24v1H0zM0 11h24v1H0z" />
+        <path fill="#ed1c27" d="M0 3h24v8H0z" />
+        <circle cx="6.5" cy="7" r="2.35" fill="#fff" />
+        <path fill="#ed1c27" d="m6.5 4.95.48 1.42h1.5L7.27 7.25l.46 1.45-1.23-.9-1.23.9.46-1.45-1.21-.88h1.5z" />
+      </>
+    ),
     de: (
       <>
         <path fill="#111" d="M0 0h24v4.67H0z" />
@@ -83,12 +93,6 @@ export default function LanguageSwitcher() {
     return localStorage.getItem("dafa_portfolio_lang") || "id";
   });
   const dropdownRef = useRef(null);
-
-  useEffect(() => {
-    localStorage.setItem("dafa_portfolio_lang", currentLang);
-    document.documentElement.setAttribute("lang", currentLang);
-    window.dispatchEvent(new Event("languagechange"));
-  }, [currentLang]);
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -149,6 +153,7 @@ export default function LanguageSwitcher() {
               <motion.button
                 key={l.id}
                 onClick={() => {
+                  if (l.id !== currentLang) applyLanguage(l.id);
                   setCurrentLang(l.id);
                   setLangOpen(false);
                 }}

@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Code2, Home, User, X } from "lucide-react";
+import { ArrowUpRight, Code2, Home, User, X, Orbit, Network } from "lucide-react";
 import { translations } from "../data/translations";
+import { organizationCopy } from "../data/organizationHistory";
 
 export default function MobileMenu({ isOpen, onClose }) {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [lang, setLang] = useState(() => localStorage.getItem("dafa_portfolio_lang") || "id");
 
   useEffect(() => {
@@ -21,6 +25,8 @@ export default function MobileMenu({ isOpen, onClose }) {
   const links = [
     { to: "#home", label: t.nav.home, icon: Home },
     { to: "#about", label: t.nav.about, icon: User },
+    { to: "#skills", label: t.nav.skills, icon: Orbit },
+    { to: "#organization", label: organizationCopy[lang]?.nav || organizationCopy.id.nav, icon: Network },
     { to: "#projects", label: t.nav.projects, icon: Code2 },
   ];
 
@@ -45,6 +51,11 @@ export default function MobileMenu({ isOpen, onClose }) {
     if (to.startsWith("#")) {
       e.preventDefault();
       const id = to.substring(1);
+      if (location.pathname !== "/home") {
+        navigate(`/home${to}`);
+        onClose();
+        return;
+      }
       const el = document.getElementById(id);
       if (el) {
         if (id === "home") {

@@ -5,7 +5,7 @@ import Footer from "../footer";
 export default function MainLayout({ showChrome = true }) {
   return (
     <div
-      className="min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-500"
+      className="min-h-screen flex flex-col relative overflow-x-clip transition-colors duration-500"
       style={{ backgroundColor: "var(--bg-main)", color: "var(--text-main)" }}
     >
       {/* Global Cyber Grid Background */}

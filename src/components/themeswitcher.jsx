@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { themes } from "./themes";
 import { translations } from "../data/translations";
 
-export default function ThemeSwitcher() {
+export default function ThemeSwitcher({ language } = {}) {
   const [themeOpen, setThemeOpen] = useState(false);
   const [currentLang, setCurrentLang] = useState(
     () => localStorage.getItem("dafa_portfolio_lang") || "id"
@@ -13,7 +13,8 @@ export default function ThemeSwitcher() {
     return localStorage.getItem("dafa_portfolio_theme") || "cyan";
   });
   const dropdownRef = useRef(null);
-  const themeLabels = translations[currentLang]?.theme || translations.id.theme;
+  const activeLang = language || currentLang;
+  const themeLabels = translations[activeLang]?.theme || translations.id.theme;
 
   useEffect(() => {
     function handleLanguageChange() {

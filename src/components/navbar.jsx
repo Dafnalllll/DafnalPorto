@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { animate, createTimeline, stagger } from "animejs";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Code2, User, Home } from "lucide-react";
+import { Menu, X, Code2, User, Home, Orbit, Network } from "lucide-react";
 import ThemeSwitcher from "./themeswitcher";
 import LanguageSwitcher from "./languageswitcher";
 import MobileMenu from "./mobilemenu";
 import { translations } from "../data/translations";
+import { organizationCopy } from "../data/organizationHistory";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -16,6 +17,7 @@ export default function Navbar() {
     () => localStorage.getItem("dafa_portfolio_lang") || "id",
   );
   const location = useLocation();
+  const navigate = useNavigate();
   const navRef = useRef(null);
 
   useEffect(() => {
@@ -31,6 +33,8 @@ export default function Navbar() {
   const links = [
     { to: "#home", label: t.nav.home, icon: Home },
     { to: "#about", label: t.nav.about, icon: User },
+    { to: "#skills", label: t.nav.skills, icon: Orbit },
+    { to: "#organization", label: organizationCopy[lang]?.nav || organizationCopy.id.nav, icon: Network },
     { to: "#projects", label: t.nav.projects, icon: Code2 },
   ];
 
@@ -39,7 +43,7 @@ export default function Navbar() {
       setScrolled(window.scrollY > 20);
 
       // Determine active section based on scroll position
-      const sections = ["home", "about", "projects"];
+      const sections = ["home", "about", "skills", "organization", "projects"];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -61,6 +65,15 @@ export default function Navbar() {
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (location.pathname !== "/home" || !location.hash) return;
+    const id = location.hash.slice(1);
+    requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    });
+  }, [location.pathname, location.hash]);
 
   // Anime.js Entrance Animation
   useEffect(() => {
@@ -107,6 +120,11 @@ export default function Navbar() {
     if (to.startsWith("#")) {
       e.preventDefault();
       const id = to.substring(1);
+      if (location.pathname !== "/home") {
+        navigate(`/home${to}`);
+        setActiveHash(to);
+        return;
+      }
       const el = document.getElementById(id);
       if (el) {
         if (id === "home") {

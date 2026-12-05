@@ -25,7 +25,8 @@ export const translations = {
       selectDestination: "PILIH TUJUAN",
       footer: "KONEKSI AMAN // SEMUA SISTEM ONLINE",
     },
-    nav: { home: "Beranda", about: "Tentang", projects: "Proyek" },
+    nav: { home: "Beranda", about: "Tentang", skills: "Keahlian", projects: "Proyek" },
+    skills: { eyebrow: "Peta Keahlian", title: "Konstelasi Hard Skills", description: "Teknologi yang digunakan dalam proyek dan spesifikasi profil, dikelompokkan menurut bidang.", mapLabel: "Peta teknologi interaktif", filterLabel: "Filter kategori keahlian", modeLabel: "Mode tampilan keahlian", modeNetwork: "Jaringan", modeOrbit: "Orbit", orbitLabel: "Orbit proyek dan keahlian", projectCenter: "PROYEK", projectPicker: "PILIH PROYEK", noOrbitSkills: "Tidak ada keahlian terkait dalam kategori ini.", all: "Semua bidang", nodes: "node", selected: "NODE TERPILIH", relatedProjects: "PROYEK TERKAIT", profileSource: "Tercantum pada spesifikasi profil", categories: { frontend: "Frontend / UI", backend: "Backend / Data", ai: "AI / ML", iot: "IoT / Embedded", motion: "Animasi / Deployment" } },
     theme: {
       select: "PILIH TEMA",
       switch: "Ganti Tema",
@@ -40,7 +41,8 @@ export const translations = {
     hero: {
       status: "SISTEM_SIAP",
       title: "Rizki Dafa Naldi",
-      subtitle: "Creative Frontend Engineer // Arsitek Retro-Futuristik",
+      subtitle:
+        "Computer Engineering Student | Frontend Developer & AI/ML Enthusiast",
       desc: "Membangun pengalaman web imersif berkinerja tinggi dengan React, GSAP, dan estetika retro-futuristik sinematik.",
       explore: "Jelajahi Proyek",
       profile: "Profil Operator",
@@ -172,7 +174,8 @@ export const translations = {
       selectDestination: "SELECT DESTINATION",
       footer: "SECURE CONNECTION // ALL SYSTEMS ONLINE",
     },
-    nav: { home: "Home", about: "About", projects: "Projects" },
+    nav: { home: "Home", about: "About", skills: "Skills", projects: "Projects" },
+    skills: { eyebrow: "Skill Map", title: "Hard Skills Constellation", description: "Technologies used in projects and profile specifications, grouped by field.", mapLabel: "Interactive technology map", filterLabel: "Filter skill categories", modeLabel: "Skill view mode", modeNetwork: "Network", modeOrbit: "Orbit", orbitLabel: "Project and skill orbit", projectCenter: "PROJECT", projectPicker: "SELECT PROJECT", noOrbitSkills: "No related skills in this category.", all: "All fields", nodes: "nodes", selected: "SELECTED NODE", relatedProjects: "RELATED PROJECTS", profileSource: "Listed in profile specifications", categories: { frontend: "Frontend / UI", backend: "Backend / Data", ai: "AI / ML", iot: "IoT / Embedded", motion: "Animation / Deployment" } },
     theme: {
       select: "SELECT THEME",
       switch: "Switch Theme",
@@ -187,7 +190,8 @@ export const translations = {
     hero: {
       status: "SYSTEM_READY",
       title: "Rizki Dafa Naldi",
-      subtitle: "Creative Frontend Engineer // Retro-Futuristic Architect",
+      subtitle:
+        "Computer Engineering Student | Frontend Developer & AI/ML Enthusiast",
       desc: "Crafting immersive, high-performance web experiences with React, GSAP, and cinematic retro-futuristic aesthetics.",
       explore: "Explore Projects",
       profile: "Operator Profile",
@@ -318,7 +322,8 @@ export const translations = {
       selectDestination: "목적지 선택",
       footer: "보안 연결 // 모든 시스템 온라인",
     },
-    nav: { home: "홈", about: "소개", projects: "프로젝트" },
+    nav: { home: "홈", about: "소개", skills: "기술", projects: "프로젝트" },
+    skills: { eyebrow: "기술 지도", title: "하드 스킬 별자리", description: "프로젝트와 프로필 사양에 기록된 기술을 분야별로 분류했습니다.", mapLabel: "인터랙티브 기술 지도", filterLabel: "기술 분야 필터", modeLabel: "기술 보기 모드", modeNetwork: "네트워크", modeOrbit: "궤도", orbitLabel: "프로젝트 및 기술 궤도", projectCenter: "프로젝트", projectPicker: "프로젝트 선택", noOrbitSkills: "이 분류에 연결된 기술이 없습니다.", all: "전체 분야", nodes: "노드", selected: "선택된 노드", relatedProjects: "관련 프로젝트", profileSource: "프로필 사양에 기재됨", categories: { frontend: "프런트엔드 / UI", backend: "백엔드 / 데이터", ai: "AI / ML", iot: "IoT / 임베디드", motion: "애니메이션 / 배포" } },
     theme: {
       select: "테마 선택",
       switch: "테마 변경",
@@ -333,7 +338,7 @@ export const translations = {
     hero: {
       status: "시스템_준비완료",
       title: "Rizki Dafa Naldi",
-      subtitle: "크리에이티브 프런트엔드 엔지니어 // 레트로 퓨처리즘 설계자",
+      subtitle: "컴퓨터공학 전공생 | 프론트엔드 개발자 & AI/ML 애호가",
       desc: "React, GSAP와 시네마틱한 레트로 퓨처리즘 미학으로 몰입감 있고 성능이 뛰어난 웹 경험을 만듭니다.",
       explore: "프로젝트 둘러보기",
       profile: "개발자 프로필",
@@ -387,22 +392,26 @@ export const translations = {
       items: {
         "01": {
           subtitle: "AI 회의 및 업무 지능 시스템",
-          description: "LLM을 활용해 회의를 자동으로 전사하고 요약하며, 핵심 결정 사항을 추출하고 논의 내용을 세부 분류하는 지능형 시스템입니다.",
+          description:
+            "LLM을 활용해 회의를 자동으로 전사하고 요약하며, 핵심 결정 사항을 추출하고 논의 내용을 세부 분류하는 지능형 시스템입니다.",
           status: "배포 완료 // 운영 중",
         },
         "02": {
           subtitle: "피부 병변 분류",
-          description: "딥러닝, 피부경 및 형광 이미징, 엣지 컴퓨팅을 결합해 조기 발견을 돕는 피부 병변 분류 프로토타입입니다.",
+          description:
+            "딥러닝, 피부경 및 형광 이미징, 엣지 컴퓨팅을 결합해 조기 발견을 돕는 피부 병변 분류 프로토타입입니다.",
           status: "연구 // 베타",
         },
         "03": {
           subtitle: "기술 경진대회 플랫폼",
-          description: "대회 정보, 통합 참가 신청, 심사위원의 실시간 채점 기능을 제공하는 종합 기술 경진대회 플랫폼입니다.",
+          description:
+            "대회 정보, 통합 참가 신청, 심사위원의 실시간 채점 기능을 제공하는 종합 기술 경진대회 플랫폼입니다.",
           status: "활성 // 안정",
         },
         "04": {
           subtitle: "IoT 환경 모니터링",
-          description: "분석 대시보드와 함께 축사 온도, 습도, 암모니아 농도 및 환경을 모니터링하는 IoT 콘셉트입니다.",
+          description:
+            "분석 대시보드와 함께 축사 온도, 습도, 암모니아 농도 및 환경을 모니터링하는 IoT 콘셉트입니다.",
           status: "프로토타입 // 하드웨어",
         },
       },
@@ -428,7 +437,8 @@ export const translations = {
       liveDemo: "라이브 데모",
     },
     footer: {
-      tagline: "React와 Anime.js로 구현한 차세대 미래형 포트폴리오 인터페이스입니다. 보안 신경망 연결을 초기화하는 중...",
+      tagline:
+        "React와 Anime.js로 구현한 차세대 미래형 포트폴리오 인터페이스입니다. 보안 신경망 연결을 초기화하는 중...",
       nodes: "내비게이션_노드",
       social: "소셜",
       rights: "모든 권리 보유.",
@@ -459,7 +469,8 @@ export const translations = {
       selectDestination: "KIES EEN BESTEMMING",
       footer: "BEVEILIGDE VERBINDING // ALLE SYSTEMEN ONLINE",
     },
-    nav: { home: "Home", about: "Over ons", projects: "Projecten" },
+    nav: { home: "Home", about: "Over ons", skills: "Vaardigheden", projects: "Projecten" },
+    skills: { eyebrow: "Vaardighedenkaart", title: "Hard skills constellatie", description: "Technologieën uit projecten en profielspecificaties, gegroepeerd per vakgebied.", mapLabel: "Interactieve technologiekaart", filterLabel: "Filter vaardigheidscategorieën", modeLabel: "Weergavemodus vaardigheden", modeNetwork: "Netwerk", modeOrbit: "Baan", orbitLabel: "Project- en vaardighedenbaan", projectCenter: "PROJECT", projectPicker: "KIES EEN PROJECT", noOrbitSkills: "Geen gerelateerde vaardigheden in deze categorie.", all: "Alle vakgebieden", nodes: "knooppunten", selected: "GESELECTEERD KNOOPPUNT", relatedProjects: "GERELATEERDE PROJECTEN", profileSource: "Vermeld in profielspecificaties", categories: { frontend: "Frontend / UI", backend: "Backend / Data", ai: "AI / ML", iot: "IoT / Embedded", motion: "Animatie / Deployment" } },
     theme: {
       select: "SELECTEER THEMA",
       switch: "Thema wijzigen",
@@ -474,7 +485,8 @@ export const translations = {
     hero: {
       status: "SYSTEEM_GEREED",
       title: "Rizki Dafa Naldi",
-      subtitle: "Creative Frontend Engineer // Retro-Futuristische Architect",
+      subtitle:
+        "Student Computertechniek | Frontend-ontwikkelaar & AI/ML-liefhebber",
       desc: "Het creëren van meeslepende, high-performance webervaringen met React, GSAP en cinematische retro-futuristische esthetiek.",
       explore: "Ontdek Projecten",
       profile: "Operator Profiel",
@@ -607,7 +619,8 @@ export const translations = {
       selectDestination: "移動先を選択",
       footer: "安全な接続 // すべてのシステムがオンライン",
     },
-    nav: { home: "ホーム", about: "プロフィール", projects: "プロジェクト" },
+    nav: { home: "ホーム", about: "プロフィール", skills: "スキル", projects: "プロジェクト" },
+    skills: { eyebrow: "スキルマップ", title: "ハードスキルの星座", description: "プロジェクトとプロフィール仕様に記載された技術を分野別に分類しています。", mapLabel: "インタラクティブ技術マップ", filterLabel: "スキル分野を絞り込む", modeLabel: "スキル表示モード", modeNetwork: "ネットワーク", modeOrbit: "オービット", orbitLabel: "プロジェクトとスキルの軌道", projectCenter: "プロジェクト", projectPicker: "プロジェクトを選択", noOrbitSkills: "このカテゴリに関連するスキルはありません。", all: "すべての分野", nodes: "ノード", selected: "選択中のノード", relatedProjects: "関連プロジェクト", profileSource: "プロフィール仕様に記載", categories: { frontend: "フロントエンド / UI", backend: "バックエンド / データ", ai: "AI / ML", iot: "IoT / 組み込み", motion: "アニメーション / デプロイ" } },
     theme: {
       select: "テーマを選択",
       switch: "テーマを変更",
@@ -623,7 +636,7 @@ export const translations = {
       status: "システム準備完了",
       title: "Rizki Dafa Naldi",
       subtitle:
-        "クリエイティブ・フロントエンドエンジニア // レトロフューチャリスティック・アーキテクト",
+        "コンピュータ工学専攻の学生 | フロントエンド開発者 兼 AI/ML愛好家",
       desc: "React、GSAP、そしてシネマティックなレトロフューチャー美学を駆使し、没入感のある高性能なウェブ体験を創造します。",
       explore: "プロジェクトを見る",
       profile: "オペレータープロフィール",
@@ -755,7 +768,8 @@ export const translations = {
       selectDestination: "ZIEL AUSWÄHLEN",
       footer: "SICHERE VERBINDUNG // ALLE SYSTEME ONLINE",
     },
-    nav: { home: "Startseite", about: "Über mich", projects: "Projekte" },
+    nav: { home: "Startseite", about: "Über mich", skills: "Fähigkeiten", projects: "Projekte" },
+    skills: { eyebrow: "Kompetenzkarte", title: "Hard-Skills-Konstellation", description: "Technologien aus Projekten und Profilspezifikationen, nach Fachgebiet gruppiert.", mapLabel: "Interaktive Technologiekarte", filterLabel: "Kompetenzbereiche filtern", modeLabel: "Ansicht der Kompetenzen", modeNetwork: "Netzwerk", modeOrbit: "Orbit", orbitLabel: "Projekt- und Kompetenzorbit", projectCenter: "PROJEKT", projectPicker: "PROJEKT WÄHLEN", noOrbitSkills: "Keine passenden Kompetenzen in dieser Kategorie.", all: "Alle Bereiche", nodes: "Knoten", selected: "AUSGEWÄHLTER KNOTEN", relatedProjects: "ZUGEHÖRIGE PROJEKTE", profileSource: "In den Profilspezifikationen aufgeführt", categories: { frontend: "Frontend / UI", backend: "Backend / Daten", ai: "AI / ML", iot: "IoT / Embedded", motion: "Animation / Deployment" } },
     theme: {
       select: "THEMA AUSWÄHLEN",
       switch: "Thema ändern",
@@ -770,7 +784,8 @@ export const translations = {
     hero: {
       status: "SYSTEM_BEREIT",
       title: "Rizki Dafa Naldi",
-      subtitle: "Creative Frontend Engineer // Retro-Futuristischer Architekt",
+      subtitle:
+        "Studierender der Computertechnik | Frontend-Entwickler & KI/ML-Enthusiast",
       desc: "Entwicklung immersiver, hochleistungsfähiger Web-Erlebnisse mit React, GSAP und kinoreifem retro-futuristischem Design.",
       explore: "Projekte Erkunden",
       profile: "Operator-Profil",
@@ -877,3 +892,4 @@ export const translations = {
     },
   },
 };
+

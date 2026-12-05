@@ -15,7 +15,11 @@ import {
   BookOpen,
   LayoutGrid,
 } from "lucide-react";
-import { projectsData, categories } from "../data/projectsData";
+import { categories as baseCategories } from "../data/projectsData";
+import {
+  getPublishedProjects,
+  subscribeToAdminProjects,
+} from "../data/projectsStore";
 import { projectDetailsTranslations } from "../data/projectDetailsTranslations";
 import { translations } from "../data/translations";
 import ProjectFilters from "../components/projects/ProjectFilters";
@@ -58,6 +62,7 @@ const mobilePageFadeVariants = {
 };
 
 export default function Projects() {
+  const [allProjects, setAllProjects] = useState(getPublishedProjects);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [viewMode, setViewMode] = useState("book"); // "book" | "grid"
@@ -86,22 +91,41 @@ export default function Projects() {
   }, []);
 
   const t = translations[lang] || translations.id;
+  const categories = useMemo(
+    () => [
+      "All",
+      ...new Set([
+        ...baseCategories.filter((category) => category !== "All"),
+        ...allProjects.map((project) => project.category),
+      ]),
+    ],
+    [allProjects]
+  );
+
+  useEffect(
+    () => subscribeToAdminProjects(() => setAllProjects(getPublishedProjects())),
+    []
+  );
 
   const filteredProjects = useMemo(
     () =>
       selectedCategory === "All"
-        ? projectsData
-        : projectsData.filter((project) => project.category === selectedCategory),
-    [selectedCategory]
+        ? allProjects
+        : allProjects.filter((project) => project.category === selectedCategory),
+    [allProjects, selectedCategory]
   );
   const localizedProjects = filteredProjects.map((project) => {
-    const localized = t.projects.items[project.id];
-    const details = projectDetailsTranslations[lang]?.[project.id];
+    const localized = project.adminOverride ? null : t.projects.items[project.id];
+    const details = project.adminOverride
+      ? null
+      : projectDetailsTranslations[lang]?.[project.id];
 
     return {
       ...project,
       ...localized,
-      category: t.projects.categories[project.category] || project.category,
+      category: project.adminOverride
+        ? project.category
+        : t.projects.categories[project.category] || project.category,
       ...(details && {
         overview: { ...project.overview, ...details.overview },
         architecture: { ...project.architecture, ...details.architecture },

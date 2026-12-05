@@ -5,6 +5,8 @@ import Projects from "./projects";
 import About from "./about";
 import { translations } from "../data/translations";
 import SectionHeading from "../components/SectionHeading";
+import HardSkills from "../components/HardSkills";
+import OrganizationHistory from "../components/OrganizationHistory";
 
 export default function Home() {
   const heroRef = useRef(null);
@@ -106,7 +108,13 @@ export default function Home() {
       {/* SECTION 02: ABOUT */}
       <About t={t} />
 
-      {/* SECTION 03: PROJECTS */}
+      {/* SECTION 03: HARD SKILLS */}
+      <HardSkills t={t} lang={lang} />
+
+      {/* SECTION 04: ORGANIZATION HISTORY */}
+      <OrganizationHistory lang={lang} />
+
+      {/* SECTION 05: PROJECTS */}
       <section id="projects" className="min-h-screen relative py-12">
         <Projects />
       </section>
