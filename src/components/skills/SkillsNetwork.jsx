@@ -29,7 +29,7 @@ export default function SkillsNetwork({ skills, categories, isFiltered, copy, se
         })}
       </svg>}
       {categories.map((category) => (
-        <section key={category} className={`relative z-10 min-w-0 rounded-2xl border border-[var(--primary-border)] bg-[var(--surface-main)] shadow-[0_0_1rem_var(--primary-bg)] ${isFiltered ? 'p-5 sm:p-6' : `${GROUP_LAYOUT[category].className} p-3`}`}>
+        <section key={category} className={`relative z-10 min-w-0 rounded-2xl border border-[var(--primary-border)] bg-[var(--surface-main)] shadow-[0_0_1rem_var(--primary-bg)] ${isFiltered ? 'p-5 sm:p-6' : `${GROUP_LAYOUT[category].className} p-3 max-[700px]:col-start-auto`}`}>
           <h3 className={`mb-3 font-mono font-semibold uppercase tracking-[0.08em] text-[var(--primary)] ${isFiltered ? 'min-h-0 text-sm sm:text-base' : 'min-h-9 text-[0.67rem]'} max-[700px]:min-h-0`}>{copy.categories[category]}</h3>
           <div className={`grid items-stretch gap-2 ${isFiltered ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1'} max-[700px]:grid-cols-2`}>
             {skills.filter((skill) => skill.group === category).map((skill) => {
